@@ -1,0 +1,33 @@
+# Smithery configuration for Protestos Nacional (Completa)
+# Schema: https://smithery.ai/docs/build/project-config
+# Remote HTTP MCP — server hosted at https://api.mcp.ai/p_protestos_completa
+
+name: protestos_completa-mcp
+displayName: "Protestos Nacional (Completa)"
+description: >
+  Protestos de um CPF ou CNPJ em cartórios de todo o Brasil, detalhados por cartório (nome, endereço, telefone, cidade e UF), com data e valor de cada título. Para CNPJ, inclui matriz e filiais. Hospedado pela plataforma, sem credenciais, pague por consulta com crédito pré-pago.
+
+version: 0.1.0
+license: MIT
+homepage: https://github.com/mcp-dir/protestos_completa-mcp
+repository: https://github.com/mcp-dir/protestos_completa-mcp
+
+tags:
+  - protestos_completa
+  - brazil
+  - horizontal
+  - read-only
+
+# Remote HTTP MCP — sem startCommand local (servidor já hospedado)
+startCommand:
+  type: http
+  url: https://api.mcp.ai/p_protestos_completa
+
+auth:
+  type: oauth2
+  resourceMetadataUrl: https://api.mcp.ai/p_protestos_completa/.well-known/oauth-protected-resource
+  fallback:
+    type: agent-auth
+    description: >
+      Para clientes sem OAuth 2.1. O agente expõe uma tool authenticate(token).
+      Usuário gera o JWT em https://app.mcp.ai/agent-auth e cola no chat.

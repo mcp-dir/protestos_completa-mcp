@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.mcp-dir/protestos_completa-mcp",
+  "title": "Protestos Nacional (Completa)",
+  "description": "Protests for a CPF or CNPJ in registry offices across Brazil, broken down by office (name, address, ",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/mcp-dir/protestos_completa-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.mcp.ai/p_protestos_completa"
+    }
+  ]
+}
